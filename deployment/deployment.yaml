@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kbg
+spec:
+  selector:
+    matchLabels:
+      app: kbg
+  template:
+    metadata:
+      labels:
+        app: kbg
+    spec:
+      containers:
+      - name: kbg
+        image: ghcr.io/svsticky/kbg:latest@sha256:7fc54a5c544eb6c3caca1c988e8832e4e48c66e05525a788b6a0a795ae9c8b3b
+        ports:
+        - containerPort: 3000
+          name: kbg
