@@ -1,5 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE BlockArguments #-}
+{-# LANGUAGE TypeApplications #-}
 
 module KBG.Config (EnvCredentials(..), loadEnvCredentials) where
 
@@ -8,7 +9,8 @@ import qualified Data.ByteString.Char8 as C8
 
 import System.Environment (lookupEnv)
 import Configuration.Dotenv (loadFile, defaultConfig, configPath)
-
+import Control.Monad (void)
+import Control.Exception (try, IOException)
 
 data EnvCredentials = EnvCredentials
     { clientId     :: StrictByteString
@@ -21,7 +23,11 @@ data EnvCredentials = EnvCredentials
 
 loadEnvCredentials :: IO EnvCredentials
 loadEnvCredentials = do
-    loadFile defaultConfig { configPath = [".env"] }
+    -- If there is a .env, load it. If it is missing, then use query the
+    -- environment variables in the current shell, which is how they are
+    -- provided in the k8s deployment. 
+    void . try @IOException $ loadFile defaultConfig { configPath = [".env"] }
+
     clientId_     <- lookupEnv "OAUTH_CLIENT_ID"
     clientSecret_ <- lookupEnv "OAUTH_CLIENT_SECRET"
     host_         <- lookupEnv "HOST"
