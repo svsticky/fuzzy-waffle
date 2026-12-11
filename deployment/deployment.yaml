@@ -13,7 +13,7 @@ spec:
     spec:
       containers:
       - name: kbg
-        image: ghcr.io/svsticky/kbg:latest@sha256:7fc54a5c544eb6c3caca1c988e8832e4e48c66e05525a788b6a0a795ae9c8b3b
+        image: ghcr.io/svsticky/kbg:latest@sha256:fe876d0e687ffa687c4e14c7d11c20a4a593471a41ceeb3fedce3787c2fa3bfa
         ports:
         - containerPort: 3000
           name: kbg
