@@ -17,3 +17,20 @@ spec:
         ports:
         - containerPort: 3000
           name: kbg
+        env:
+        - name: OAUTH_REQ_URL
+          value: "https://keycloak.dev.svsticky.nl/realms/tavern/.well-known/openid-configuration"
+        - name: HOST
+          value: http://localhost:3000
+        - name: PORT
+          value: "3000"
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: kbg-secrets
+              key: KBG_DATABASE_PASSWORD
+        - name: DATABASE_URL
+          value: "postgresql://kbg:$(KBG_DATABASE_PASSWORD)@postgres.argocd.svc.cluster.local:5432/kbg"
+        envFrom:
+        - secretRef:
+            name: kbg-secrets
