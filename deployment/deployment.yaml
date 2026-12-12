@@ -27,12 +27,12 @@ spec:
         - name: DB_PASSWORD
           valueFrom:
             secretKeyRef:
-              name: kbg-password
+              name: kbg-db-user-password
               key: password
         - name: DB_USER
           valueFrom:
             secretKeyRef:
-              name: kbg-password
+              name: kbg-db-user-password
               key: username
         - name: DATABASE_URL
           value: "postgresql://$(DB_USERNAME):$(DB_PASSWORD)@pg-cluster-rw:5432/kbg"
