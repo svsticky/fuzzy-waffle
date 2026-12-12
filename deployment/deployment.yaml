@@ -35,7 +35,7 @@ spec:
               name: kbg-db-user-password
               key: username
         - name: DATABASE_URL
-          value: postgresql://$(DB_USERNAME):$(DB_PASSWORD)@pg-cluster-rw:5432/kbg
+          value: postgresql://$(DB_USER):$(DB_PASSWORD)@pg-cluster-rw:5432/kbg
         envFrom:
         - secretRef:
             name: kbg-secrets
