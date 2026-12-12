@@ -27,10 +27,15 @@ spec:
         - name: DB_PASSWORD
           valueFrom:
             secretKeyRef:
-              name: kbg-secrets
-              key: KBG_DATABASE_PASSWORD
+              name: kbg-password
+              key: password
+        - name: DB_USER
+          valueFrom:
+            secretKeyRef:
+              name: kbg-password
+              key: username
         - name: DATABASE_URL
-          value: "postgresql://kbg:$(KBG_DATABASE_PASSWORD)@postgres.argocd.svc.cluster.local:5432/kbg"
+          value: "postgresql://$(DB_USERNAME):$(DB_PASSWORD)@pg-cluster-rw:5432/kbg"
         envFrom:
         - secretRef:
             name: kbg-secrets
