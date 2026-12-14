@@ -27,9 +27,12 @@ import KBG.Config (loadEnvCredentials, EnvCredentials(..))
 import KBG.Auth (discovery, requireSession, parseCookies)
 import KBG.Styles (formFields, mainPage, notFoundPage, oopsPage)
 import KBG.DB (withDb, initDb, saveSubmission, getAllSubmissions, getSubmissionByUserId)
+import System.IO (stdout, stderr, hSetBuffering, BufferMode(..))
 
 main :: IO ()
 main = do
+    hSetBuffering stdout LineBuffering
+    hSetBuffering stderr LineBuffering
     putStrLn "[startup] Loading environment..."
     envCreds <- loadEnvCredentials
     putStrLn "[startup] Connecting to database..."
