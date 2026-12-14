@@ -7,8 +7,9 @@ spec:
   parentRefs:
   - name: default-gateway
     namespace: argocd
+    sectionName: http
   hostnames:
-  - "localhost"
+  - kbg.localhost
   rules:
   - backendRefs:
     - name: kbg
