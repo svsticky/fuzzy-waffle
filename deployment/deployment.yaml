@@ -22,7 +22,7 @@ spec:
         - name: OAUTH_REQ_URL
           value: "https://keycloak.dev.svsticky.nl/realms/tavern/.well-known/openid-configuration"
         - name: HOST
-          value: http://localhost:3000
+          value: http://kbg.localhost:8080
         - name: PORT
           value: "3000"
         - name: DB_PASSWORD
