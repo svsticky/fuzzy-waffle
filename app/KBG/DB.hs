@@ -18,7 +18,7 @@ import Control.Exception (bracket)
 import Data.Maybe (fromMaybe)
 
 data Submission = Submission
-    {   subUserId   :: Int
+    {   subUserId   :: String
     ,   subVoo      :: String
     ,   subSec      :: String
     ,   subPen      :: String
@@ -38,7 +38,7 @@ withDb connStr = bracket (connectPostgreSQL (fromString connStr)) close
 initDb :: Connection -> IO ()
 initDb conn = void $ execute_ conn
     "CREATE TABLE IF NOT EXISTS submissions (\
-    \  user_id      INTEGER NOT NULL PRIMARY KEY,\
+    \  user_id      TEXT NOT NULL PRIMARY KEY,\
     \  voo          TEXT,\
     \  sec          TEXT,\
     \  pen          TEXT,\
@@ -48,7 +48,7 @@ initDb conn = void $ execute_ conn
     \  submitted_at TIMESTAMPTZ NOT NULL\
     \)"
 
-saveSubmission :: Connection -> Int -> [(String, String)] -> IO ()
+saveSubmission :: Connection -> String -> [(String, String)] -> IO ()
 saveSubmission conn userId fields = do
     now <- getCurrentTime
     let get k = fromMaybe "" (lookup k fields)
@@ -69,7 +69,7 @@ saveSubmission conn userId fields = do
 getAllSubmissions :: Connection -> IO [Submission]
 getAllSubmissions conn = query_ conn "SELECT * FROM submissions ORDER BY submitted_at DESC"
 
-getSubmissionByUserId :: Int -> Connection -> IO [(String, String)]
+getSubmissionByUserId :: String -> Connection -> IO [(String, String)]
 getSubmissionByUserId uid conn = do
     rows <- query conn
         "SELECT voo, sec, pen, int, ext, ond FROM submissions WHERE user_id = ?"

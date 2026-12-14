@@ -20,7 +20,6 @@ import qualified Data.ByteString as BS
 import Network.HTTP.Client.TLS
 import Text.Blaze.Html.Renderer.Utf8
 import qualified Data.ByteString.Char8 as C8
-import Text.Read (readMaybe)
 import Data.Time (getCurrentTime)
 
 import KBG.Config (loadEnvCredentials, EnvCredentials(..))
@@ -102,8 +101,8 @@ lookupParam :: Text -> [(BS.ByteString, BS.ByteString)] -> Maybe Text
 lookupParam key params = decodeUtf8 <$> lookup (encodeUtf8_ key) params
   where encodeUtf8_ = Data.Text.Encoding.encodeUtf8
 
-getUserId :: Request -> Maybe Int
+getUserId :: Request -> Maybe String
 getUserId req = do
     cookie <- lookup "Cookie" (requestHeaders req)
     val    <- lookup "session" (parseCookies cookie)
-    readMaybe (C8.unpack val)
+    return (C8.unpack val)
