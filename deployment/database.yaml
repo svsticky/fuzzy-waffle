@@ -1,0 +1,18 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: kbg-db-user
+spec:
+  cluster: { name: pg-cluster }
+  name: kbg
+  login: true
+  password: { mode: generate }
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: kbg-db
+spec:
+  name: kbg
+  owner: kbg
+  cluster: { name: pg-cluster }
